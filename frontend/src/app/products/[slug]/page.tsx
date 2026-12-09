@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import FishPlate from "@/components/FishPlate";
+import FishArt from "@/components/FishArt";
 import ProductCard from "@/components/ProductCard";
 import ProductOptions from "@/components/ProductOptions";
 import { getProduct, products } from "@/data/products";
@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <div className="mt-8 grid gap-12 md:grid-cols-2">
         <div className="aspect-square overflow-hidden rounded-md">
-          <FishPlate nepaliName={product.nepaliName} size="lg" />
+          <FishArt slug={product.slug} motion="always" bubbles />
         </div>
 
         <div className="md:pt-4">
