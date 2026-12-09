@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import FishArt from "@/components/FishArt";
 import ProductCard from "@/components/ProductCard";
 import ProductOptions from "@/components/ProductOptions";
+import StockBar from "@/components/StockBar";
 import { getProduct, products } from "@/data/products";
 import { formatNPR } from "@/lib/format";
 
@@ -41,9 +42,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             {formatNPR(product.pricePerKg)} <span className="text-muted">/ kg</span>
           </p>
           <p className="mt-4 max-w-md leading-relaxed text-muted">{product.description}</p>
-          <p className="mt-4 text-sm text-muted">
-            {product.inStockKg <= 10 ? `Only ${product.inStockKg} kg left today.` : "In stock."} Same-day delivery.
-          </p>
+          <div className="mt-6 max-w-sm">
+            <StockBar inStockKg={product.inStockKg} />
+          </div>
 
           <ProductOptions product={product} />
         </div>
