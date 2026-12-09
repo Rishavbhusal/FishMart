@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import FishPlate from "@/components/FishPlate";
+import FishArt from "@/components/FishArt";
 import OrderSummary from "@/components/OrderSummary";
 import PageHeader from "@/components/PageHeader";
 import { useCart } from "@/context/CartContext";
-import { cutOptions, getProduct } from "@/data/products";
+import { cutOptions } from "@/data/products";
 import { formatKg, formatNPR } from "@/lib/format";
 
 export default function CartPage() {
@@ -33,7 +33,7 @@ export default function CartPage() {
           {items.map((item) => (
             <li key={item.key} className="flex gap-4 border-b border-line py-5">
               <Link href={`/products/${item.slug}`} className="h-20 w-20 shrink-0 overflow-hidden rounded-md">
-                <FishPlate nepaliName={getProduct(item.slug)?.nepaliName ?? ""} size="sm" />
+                <FishArt slug={item.slug} motion="none" />
               </Link>
 
               <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
